@@ -1,0 +1,17 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.har
+*.pcap
+*.pcapng
+__pycache__/
+.venv/
+node_modules/
+dist/
+tmp/
+reports/private/
