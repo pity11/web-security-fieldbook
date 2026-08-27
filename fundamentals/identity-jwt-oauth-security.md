@@ -47,6 +47,14 @@ Flask、Django 等框架常用服务端 secret 对客户端 Cookie 签名。硬�
 
 正确做法：边界代理删除并重写这些头；应用只信固定代理网段和正确 hop 数；权限判断尽量基于经过认证的主体，而非来源 IP。
 
+## 在线口令猜测与凭据复用
+
+在线猜测的可行性取决于密码熵、候选集合、认证接口成本和防护策略，而不只是工具速度。使用用户名、组织名称或年份生成小型定制字典是在利用可预测口令；从另一个协议、消息系统或日志取得口令后尝试登录其他服务，则属于凭据复用。二者应在报告中分开描述。
+
+验证前应确认授权账户和尝试上限，建立一次错误登录的状态码、响应长度、延迟与服务端日志基线。并发过高可能触发锁定、造成拒绝服务或掩盖成功结果；超时也不能直接视为认证失败。测试记录至少包括候选来源、请求总数、速率、停止条件和是否触发锁定，成功后立即停止。
+
+防守侧应采用高熵唯一口令或密钥，为 SSH 和管理面启用 MFA，按账户、来源和设备或会话组合限速，并分别检测密码喷洒与单账户高速猜测。固定时长的硬锁定容易被滥用为拒绝服务，宜结合渐进退避、风险认证、告警和安全恢复流程。任何通过消息或日志泄露的凭据都必须轮换。
+
 ## 审计清单
 
 1. 列出每种 Token 的签发者、接收者、用途、算法和生命周期。
@@ -58,4 +66,5 @@ Flask、Django 等框架常用服务端 secret 对客户端 Cookie 签名。硬�
 ## 关联笔记
 
 - [Web 与 API 常见漏洞原理](web-api-vulnerability-principles.md)
-- [基础服务、中间件与数据库安全边界](https://github.com/pity11/cloud-security-fieldbook/blob/main/services/middleware-database-boundaries.md)
+- [基础服务、中间件与数据库安全边界](https://github.com/pity11/CloudSecAtlas/blob/main/services/middleware-database-boundaries.md)
+- [现代 API、业务逻辑与竞争条件](api-business-logic-race-conditions.md)
